@@ -1,0 +1,39 @@
+{
+  "entities": {
+    "Appointment": {
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "firstName": { "type": "string", "maxLength": 100 },
+        "lastName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 200 },
+        "service": { "type": "string", "maxLength": 100 },
+        "doctor": { "type": "string", "maxLength": 100 },
+        "date": { "type": "string", "maxLength": 30 },
+        "time": { "type": "string", "maxLength": 30 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      }
+    },
+    "ChatSession": {
+      "properties": {
+        "id": { "type": "string", "maxLength": 50 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 50 }
+      }
+    }
+  },
+  "firestore": {
+    "appointments": {
+      "schema": "Appointment",
+      "rules": "allow read, write: if request.auth != nullptr && (resource == null || resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid);"
+    },
+    "chatSessions": {
+      "schema": "ChatSession",
+      "rules": "allow read, write: if request.auth != nullptr && (resource == null || resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid);"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AuraSmile Advanced Dental Care",
+  "description": "Premium modern dental clinic offering state-of-the-art dental care, implants, cosmetic dentistry, and aligners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
